@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Human Body Research - Home</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            color: #222;
+        }
+
+        header {
+            background: white;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        header h2 {
+            color: #315cff;
+        }
+
+        .back-btn {
+            background: #315cff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 94%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 0;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #315cff;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .search {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 25px;
+            outline: none;
+        }
+
+        .section-title {
+            color: #315cff;
+            margin-bottom: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card:active {
+            transform: scale(0.97);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #315cff;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h2>🔬 Human Body Research</h2>
+
+    <button
+        class="back-btn"
+        onclick="goBack()">
+
+        ← Back
+
+    </button>
+
+</header>
+
+
+<div class="container">
+
+
+    <div class="welcome">
+
+        <h1>
+            Welcome to Human Body Research
+        </h1>
+
+        <p>
+            Explore the human body from microscopic
+            structures to complete body systems.
+            Select a category below to begin your research.
+        </p>
+
+    </div>
+
+
+    <input
+        class="search"
+        id="searchBox"
+        type="search"
+        placeholder="Search the human body...">
+
+
+    <h2 class="section-title">
+        Research Categories
+    </h2>
+
+
+    <div class="cards">
+
+
+        <!-- CELLS -->
+
+        <div
+            class="card"
+            onclick="openCells()">
+
+            <div class="icon">
+                🔬
+            </div>
+
+            <h3>
+                Cells & Tissues
+            </h3>
+
+            <p>
+                Explore cells, organelles,
+                cell types and tissues.
+            </p>
+
+        </div>
+
+
+        <!-- ORGANS -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Organs')">
+
+            <div class="icon">
+                🫀
+            </div>
+
+            <h3>
+                Organs
+            </h3>
+
+            <p>
+                Study the organs of the
+                human body.
+            </p>
+
+        </div>
+
+
+        <!-- BONES -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Bones')">
+
+            <div class="icon">
+                🦴
+            </div>
+
+            <h3>
+                Bones
+            </h3>
+
+            <p>
+                Explore the human skeleton
+                and individual bones.
+            </p>
+
+        </div>
+
+
+        <!-- MUSCLES -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Muscles')">
+
+            <div class="icon">
+                💪
+            </div>
+
+            <h3>
+                Muscles
+            </h3>
+
+            <p>
+                Learn about muscle structure
+                and movement.
+            </p>
+
+        </div>
+
+
+        <!-- NERVOUS SYSTEM -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Nervous System')">
+
+            <div class="icon">
+                🧠
+            </div>
+
+            <h3>
+                Nervous System
+            </h3>
+
+            <p>
+                Explore the brain, spinal cord
+                and nerves.
+            </p>
+
+        </div>
+
+
+        <!-- CIRCULATORY -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Circulatory System')">
+
+            <div class="icon">
+                ❤️
+            </div>
+
+            <h3>
+                Circulatory System
+            </h3>
+
+            <p>
+                Study the heart, blood and
+                blood vessels.
+            </p>
+
+        </div>
+
+
+        <!-- RESPIRATORY -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Respiratory System')">
+
+            <div class="icon">
+                🫁
+            </div>
+
+            <h3>
+                Respiratory System
+            </h3>
+
+            <p>
+                Explore breathing and the
+                respiratory organs.
+            </p>
+
+        </div>
+
+
+        <!-- DIGESTIVE -->
+
+        <div
+            class="card"
+            onclick="comingSoon('Digestive System')">
+
+            <div class="icon">
+                🥗
+            </div>
+
+            <h3>
+                Digestive System
+            </h3>
+
+            <p>
+                Learn how the body processes
+                food and nutrients.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<script>
+
+    function openCells() {
+
+        window.location.href = "cell.html";
+
+    }
+
+
+    function goBack() {
+
+        window.location.href = "index.html";
+
+    }
+
+
+    function comingSoon(name) {
+
+        alert(
+            name +
+            " section is coming next."
+        );
+
+    }
+
+</script>
+
+
+</body>
+
+  </html>
