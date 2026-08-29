@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cells & Tissues Research</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#eef2ff;
+    color:#222;
+}
+
+header{
+    background:white;
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h2{
+    color:#315cff;
+}
+
+.home-btn{
+    border:0;
+    background:#315cff;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.container{
+    width:94%;
+    max-width:1100px;
+    margin:auto;
+    padding:25px 0 60px;
+}
+
+.intro{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:20px;
+}
+
+.intro h1{
+    color:#315cff;
+    margin-bottom:12px;
+}
+
+.intro p{
+    color:#555;
+    line-height:1.8;
+}
+
+.search{
+    background:white;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:25px;
+}
+
+.search h2{
+    color:#315cff;
+    margin-bottom:12px;
+}
+
+.search input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+
+.results{
+    margin-top:10px;
+}
+
+.result{
+    background:#eef2ff;
+    padding:14px;
+    margin-top:7px;
+    border-radius:9px;
+    cursor:pointer;
+}
+
+.result strong{
+    color:#315cff;
+}
+
+.section{
+    margin-bottom:35px;
+}
+
+.section h2{
+    color:#315cff;
+    margin-bottom:15px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(210px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    cursor:pointer;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card:active{
+    transform:scale(.97);
+}
+
+.icon{
+    font-size:36px;
+    margin-bottom:10px;
+}
+
+.card h3{
+    color:#315cff;
+    margin-bottom:7px;
+}
+
+.card p{
+    color:#666;
+    line-height:1.5;
+}
+
+#information{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    margin-top:25px;
+    box-shadow:0 3px 15px rgba(0,0,0,.12);
+}
+
+#information h1{
+    color:#315cff;
+    margin-bottom:20px;
+}
+
+.close-btn{
+    float:right;
+    border:0;
+    background:#eee;
+    padding:9px 13px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.info-box{
+    margin-bottom:22px;
+}
+
+.info-box h3{
+    color:#315cff;
+    margin-bottom:7px;
+}
+
+.info-box p{
+    color:#444;
+    line-height:1.8;
+}
+
+.fact{
+    background:#eef2ff;
+    padding:18px;
+    border-radius:12px;
+}
+
+.fact h3{
+    color:#315cff;
+    margin-bottom:7px;
+}
+
+@media(max-width:500px){
+
+    header h2{
+        font-size:17px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+    <h2>🔬 Human Body Research</h2>
+
+    <button onclick="window.location.href='home.html'">
+    ← Home
+    </button>
+
+</header>
+
+
+<div class="container">
+
+
+<div class="intro">
+
+    <h1>Cells & Tissues</h1>
+
+    <p>
+        Explore the microscopic organization of the
+        human body. Select any structure to study its
+        history, discovery, structure, location,
+        function and biological importance.
+    </p>
+
+</div>
+
+
+<div class="search">
+
+    <h2>🔎 Search Research</h2>
+
+    <input
+        id="searchBox"
+        type="search"
+        placeholder="Search nucleus, mitochondria, DNA, neuron..."
+        oninput="searchResearch()">
+
+    <div id="results" class="results"></div>
+
+</div>
+
+
+<!-- ORGANELLES -->
+
+<div class="section">
+
+<h2>⚙️ Cell Organelles</h2>
+
+<div class="cards">
+
+
+<div class="card" onclick="showInfo('nucleus')">
+    <div class="icon">🧬</div>
+    <h3>Nucleus</h3>
+    <p>The major compartment containing most of a cell's DNA.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('mitochondria')">
+    <div class="icon">⚡</div>
+    <h3>Mitochondria</h3>
+    <p>Organelles involved in cellular energy metabolism.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('ribosome')">
+    <div class="icon">🔬</div>
+    <h3>Ribosomes</h3>
+    <p>Molecular machines responsible for protein synthesis.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('golgi')">
+    <div class="icon">📦</div>
+    <h3>Golgi Apparatus</h3>
+    <p>Processes, sorts and packages many cellular products.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('roughER')">
+    <div class="icon">🧫</div>
+    <h3>Rough ER</h3>
+    <p>Important in production of many proteins.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('smoothER')">
+    <div class="icon">🧪</div>
+    <h3>Smooth ER</h3>
+    <p>Involved in lipid metabolism and calcium handling.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('lysosome')">
+    <div class="icon">♻️</div>
+    <h3>Lysosome</h3>
+    <p>Helps break down and recycle cellular materials.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('peroxisome')">
+    <div class="icon">🧪</div>
+    <h3>Peroxisome</h3>
+    <p>Participates in oxidation reactions and lipid metabolism.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('nucleolus')">
+    <div class="icon">🔵</div>
+    <h3>Nucleolus</h3>
+    <p>Important site for production of ribosomal components.</p>
+</div>
+
+</div>
+</div>
+
+
+<!-- CELL STRUCTURES -->
+
+<div class="section">
+
+<h2>🧬 Cell Structures</h2>
+
+<div class="cards">
+
+
+<div class="card" onclick="showInfo('membrane')">
+    <div class="icon">⭕</div>
+    <h3>Cell Membrane</h3>
+    <p>Controls interactions between the cell and its environment.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('cytoplasm')">
+    <div class="icon">💧</div>
+    <h3>Cytoplasm</h3>
+    <p>Internal environment containing many cellular components.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('cytoskeleton')">
+    <div class="icon">🏗️</div>
+    <h3>Cytoskeleton</h3>
+    <p>Supports cell shape, organization and movement.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('dna')">
+    <div class="icon">🧬</div>
+    <h3>DNA</h3>
+    <p>Molecule responsible for storing genetic information.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('chromosome')">
+    <div class="icon">🧬</div>
+    <h3>Chromosomes</h3>
+    <p>Organized structures containing DNA and proteins.</p>
+</div>
+
+</div>
+</div>
+
+
+<!-- HUMAN CELL TYPES -->
+
+<div class="section">
+
+<h2>🧫 Human Cell Types</h2>
+
+<div class="cards">
+
+
+<div class="card" onclick="showInfo('neuron')">
+    <div class="icon">🧠</div>
+    <h3>Neuron</h3>
+    <p>Specialized cell of nervous tissue.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('redblood')">
+    <div class="icon">🔴</div>
+    <h3>Red Blood Cell</h3>
+    <p>Specialized for respiratory gas transport.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('whiteblood')">
+    <div class="icon">⚪</div>
+    <h3>White Blood Cell</h3>
+    <p>Cells involved in immune defense.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('platelet')">
+    <div class="icon">🩸</div>
+    <h3>Platelet</h3>
+    <p>Cell fragments involved in blood clotting.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('musclecell')">
+    <div class="icon">💪</div>
+    <h3>Muscle Cell</h3>
+    <p>Specialized for contraction.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('epithelialcell')">
+    <div class="icon">🧱</div>
+    <h3>Epithelial Cell</h3>
+    <p>Forms many body surfaces and linings.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('bonecell')">
+    <div class="icon">🦴</div>
+    <h3>Bone Cells</h3>
+    <p>Cells responsible for formation, maintenance and remodeling of bone.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('stemcell')">
+    <div class="icon">🌱</div>
+    <h3>Stem Cells</h3>
+    <p>Cells capable of self-renewal and differentiation.</p>
+</div>
+
+</div>
+</div>
+
+
+<!-- TISSUES -->
+
+<div class="section">
+
+<h2>🧵 Four Major Tissue Types</h2>
+
+<div class="cards">
+
+
+<div class="card" onclick="showInfo('epithelial')">
+    <div class="icon">🧱</div>
+    <h3>Epithelial Tissue</h3>
+    <p>Covers surfaces and lines many body structures.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('connective')">
+    <div class="icon">🔗</div>
+    <h3>Connective Tissue</h3>
+    <p>Supports and connects body structures.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('muscle')">
+    <div class="icon">💪</div>
+    <h3>Muscle Tissue</h3>
+    <p>Produces force through contraction.</p>
+</div>
+
+
+<div class="card" onclick="showInfo('nervous')">
+    <div class="icon">🧠</div>
+    <h3>Nervous Tissue</h3>
+    <p>Processes and communicates information.</p>
+</div>
+
+</div>
+</div>
+
+
+<!-- INFORMATION -->
+
+<div id="information">
+
+<button
+    class="close-btn"
+    onclick="closeInfo()">
+    ✕
+</button>
+
+<h1 id="infoTitle"></h1>
+
+
+<div class="info-box">
+<h3>📜 Origin / History</h3>
+<p id="infoOrigin"></p>
+</div>
+
+
+<div class="info-box">
+<h3>👨‍🔬 Discoverer / Scientist</h3>
+<p id="infoScientist"></p>
+</div>
+
+
+<div class="info-box">
+<h3>📅 Year</h3>
+<p id="infoYear"></p>
+</div>
+
+
+<div class="info-box">
+<h3>📍 Location</h3>
+<p id="infoLocation"></p>
+</div>
+
+
+<div class="info-box">
+<h3>🧬 Structure</h3>
+<p id="infoStructure"></p>
+</div>
+
+
+<div class="info-box">
+<h3>⚙️ Function</h3>
+<p id="infoFunction"></p>
+</div>
+
+
+<div class="info-box">
+<h3>🔬 Detailed Explanation</h3>
+<p id="infoExplanation"></p>
+</div>
+
+
+<div class="info-box">
+<h3>⭐ Biological Importance</h3>
+<p id="infoImportance"></p>
+</div>
+
+
+<div class="info-box">
+<h3>🏥 Medical Relevance</h3>
+<p id="infoMedical"></p>
+</div>
+
+
+<div class="fact">
+
+<h3>💡 Research Fact</h3>
+
+<p id="infoFact"></p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ================================
+   RESEARCH DATABASE
+================================ */
+
+const research = {
+
+nucleus:{
+title:"Nucleus",
+origin:"The nucleus was gradually recognized through improvements in microscopy. Robert Brown gave an influential description of the nucleus in plant cells during his microscopic studies.",
+scientist:"Robert Brown is strongly associated with the formal description and naming of the nucleus. Earlier microscopists had observed nuclear structures.",
+year:"1831",
+location:"Inside many human cells, usually surrounded by cytoplasm.",
+structure:"The nucleus is enclosed by a double membrane called the nuclear envelope. It contains chromatin, nucleoplasm and the nucleolus.",
+function:"It stores most of the cell's DNA and helps regulate gene expression, DNA replication and transcription.",
+explanation:"Genes within nuclear DNA contain instructions used by cells. When a gene is expressed, information can be transcribed into RNA. The nucleus therefore plays a central role in controlling which proteins and RNA molecules a cell produces.",
+importance:"Control of genetic information allows cells to maintain their identity, specialize and respond to changing conditions.",
+medical:"Changes in nuclear structure or gene regulation can occur in diseases including cancer and some genetic disorders.",
+fact:"Most human body cells contain a nucleus, but mature red blood cells normally do not."
+},
+
+mitochondria:{
+title:"Mitochondria",
+origin:"Mitochondria became recognized through nineteenth-century microscopic research. Their biological origin is now explained by the endosymbiotic theory, which proposes that ancestral mitochondria originated from bacteria that became associated with early eukaryotic cells.",
+scientist:"Carl Benda introduced the term mitochondria in 1898. The development of mitochondrial biology involved many scientists rather than one founder.",
+year:"1898 — term mitochondria introduced.",
+location:"Within the cytoplasm of most human cells.",
+structure:"They have an outer membrane, an intermembrane space, an inner membrane and a matrix.",
+function:"They participate in cellular energy metabolism and ATP production.",
+explanation:"Mitochondria perform several reactions involved in extracting usable energy and generating ATP. They also participate in calcium handling, signaling and other cellular processes.",
+importance:"Energy-dependent cells require substantial mitochondrial activity to support their functions.",
+medical:"Mitochondrial dysfunction can contribute to a variety of disorders affecting tissues with high energy demands.",
+fact:"Mitochondria contain their own DNA, separate from the DNA in the nucleus."
+},
+
+ribosome:{
+title:"Ribosomes",
+origin:"Ribosomes were identified during twentieth-century advances in electron microscopy and cell biology.",
+scientist:"George Emil Palade is strongly associated with the discovery and study of ribosomes using electron microscopy.",
+year:"1950s",
+location:"Free in the cytoplasm or attached to the rough endoplasmic reticulum.",
+structure:"Ribosomes consist of ribosomal RNA and proteins organized into two subunits.",
+function:"They translate messenger RNA into proteins.",
+explanation:"Messenger RNA carries genetic instructions from DNA. Ribosomes read this information and join amino acids together in a specific order to produce proteins.",
+importance:"Protein production is necessary for cell structure, metabolism, communication and repair.",
+medical:"Disruption of protein synthesis can affect cell growth and survival.",
+fact:"Ribosomes are found in both prokaryotic and eukaryotic cells."
+},
+
+golgi:{
+title:"Golgi Apparatus",
+origin:"The structure was identified through microscopic studies of cells and later characterized using improved staining and microscopy.",
+scientist:"Camillo Golgi is associated with its discovery.",
+year:"1898",
+location:"Usually found in the cytoplasm near the nucleus and endoplasmic reticulum.",
+structure:"It consists of stacks of flattened membrane-bound sacs called cisternae.",
+function:"It modifies, sorts and packages many proteins and lipids.",
+explanation:"Materials arriving from the endoplasmic reticulum can be chemically modified in the Golgi and then sorted to different destinations.",
+importance:"It is essential for organizing materials that cells need to transport or secrete.",
+medical:"Problems affecting Golgi function can interfere with protein processing and cellular trafficking.",
+fact:"The Golgi apparatus has a receiving side and a shipping side."
+},
+
+roughER:{
+title:"Rough Endoplasmic Reticulum",
+origin:"The endoplasmic reticulum became recognized as microscopy improved during the twentieth century.",
+scientist:"Keith Porter and colleagues made major contributions to understanding the endoplasmic reticulum using electron microscopy.",
+year:"1940s",
+location:"Throughout the cytoplasm, especially near the nucleus.",
+structure:"A network of membrane-bound sacs and tubules with ribosomes attached to its cytoplasmic surface.",
+function:"It is involved in production and processing of many proteins.",
+explanation:"Ribosomes attached to the rough ER synthesize proteins destined for secretion, membranes and certain cellular compartments.",
+importance:"It is especially important in cells that produce large amounts of proteins.",
+medical:"Disruption of protein folding and ER function can contribute to cellular stress and disease.",
+fact:"The ribosomes give the rough ER its characteristic appearance."
+},
+
+smoothER:{
+title:"Smooth Endoplasmic Reticulum",
+origin:"The smooth ER became recognized as part of the endoplasmic reticulum through advances in cell microscopy.",
+scientist:"Keith Porter and other cell biologists contributed to characterization of the endoplasmic reticulum.",
+year:"1940s",
+location:"Cytoplasm.",
+structure:"A network of membrane-bound tubules without ribosomes attached to the surface.",
+function:"Participates in lipid metabolism, calcium storage and specialized cellular processes.",
+explanation:"The smooth ER performs different roles depending on the cell. In some cells it is involved in lipid synthesis; in muscle cells, a specialized form stores and releases calcium.",
+importance:"It supports important metabolic and signaling functions.",
+medical:"Abnormal ER function can contribute to cellular stress and metabolic problems.",
+fact:"The specialized smooth ER of muscle cells is called the sarcoplasmic reticulum."
+},
+
+lysosome:{
+title:"Lysosome",
+origin:"Lysosomes were identified as distinct cellular compartments during twentieth-century studies of cell structure and enzymes.",
+scientist:"Christian de Duve is strongly associated with their discovery.",
+year:"1955",
+location:"Cytoplasm.",
+structure:"Membrane-bound compartments containing hydrolytic enzymes that function in an acidic environment.",
+function:"They digest and recycle cellular materials.",
+explanation:"Lysosomes receive materials that need to be broken down. Their enzymes digest macromolecules and cellular components into smaller molecules.",
+importance:"They help maintain cellular cleanliness and recycling.",
+medical:"Defects in lysosomal enzymes can cause lysosomal storage diseases.",
+fact:"Lysosomes contain many different digestive enzymes."
+},
+
+peroxisome:{
+title:"Peroxisome",
+origin:"Peroxisomes were identified during twentieth-century studies of cellular enzymes and organelles.",
+scientist:"Christian de Duve and colleagues contributed significantly to their identification and characterization.",
+year:"1960s",
+location:"Cytoplasm.",
+structure:"Small membrane-bound organelles containing oxidative enzymes.",
+function:"They participate in lipid metabolism and oxidation reactions.",
+explanation:"Peroxisomes carry out several chemical reactions. Some reactions produce hydrogen peroxide, which can be broken down by enzymes such as catalase.",
+importance:"They help cells process certain lipids and molecules.",
+medical:"Peroxisomal disorders can affect multiple organs.",
+fact:"Peroxisomes are found in many types of human cells."
+},
+
+nucleolus:{
+title:"Nucleolus",
+origin:"The nucleolus was recognized as a distinct structure inside the nucleus through early microscopic studies.",
+scientist:"Felice Fontana is often credited with an early description of the nucleolus.",
+year:"1774",
+location:"Inside the nucleus.",
+structure:"A dense, non-membrane-bound region of the nucleus.",
+function:"It is a major site for production and initial assembly of ribosomal components.",
+explanation:"Ribosomal RNA is produced and combined with proteins to form ribosomal subunits.",
+importance:"It supports the cell's ability to manufacture ribosomes.",
+medical:"Changes in nucleolar activity are associated with altered cell growth and are studied in cancer biology.",
+fact:"A nucleus can contain more than one nucleolus."
+},
+
+membrane:{
+title:"Cell Membrane",
+origin:"The modern understanding of the cell membrane developed through centuries of microscopy and biochemical research.",
+scientist:"Many scientists contributed. The fluid mosaic model was proposed by S. J. Singer and G. L. Nicolson.",
+year:"1972",
+location:"Surrounds the cell.",
+structure:"A lipid bilayer containing proteins, cholesterol and other molecules.",
+function:"It regulates movement of substances and participates in cell communication and recognition.",
+explanation:"Different molecules cross the membrane in different ways. Some pass through the lipid bilayer, while others require channels, carriers or active transport systems.",
+importance:"It maintains the cell's internal environment.",
+medical:"Membrane receptors and transport proteins are important in many diseases.",
+fact:"The membrane is dynamic rather than a rigid shell."
+},
+
+cytoplasm:{
+title:"Cytoplasm",
+origin:"The concept developed as scientists distinguished the contents of cells from the nucleus.",
+scientist:"No single founder. Its modern definition developed through microscopy and cell biology.",
+year:"19th century",
+location:"Inside the cell membrane and outside the nucleus in nucleated cells.",
+structure:"It includes cytosol and the structures suspended within it.",
+function:"It provides the environment for many cellular reactions and transport processes.",
+explanation:"The cytoplasm contains water, ions, proteins, metabolites and organelles.",
+impo
